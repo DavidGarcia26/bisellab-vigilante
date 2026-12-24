@@ -1,0 +1,35 @@
+# Comprueba las herramientas cada 10 minutos, aunque el portátil esté apagado. GitHub puede retrasarlo si va cargado.
+# Solo mira: lo único que escribe es la rama «estado» de este repositorio.
+name: Vigilante
+
+on:
+  schedule:
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigilante
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Leer el estado anterior
+        run: python3 publicar.py leer anterior.json
+
+      - name: Vigilar
+        env:
+          BASES: ${{ secrets.BASES }}
+          COPIAS_REPO: ${{ secrets.COPIAS_REPO }}
+          COPIAS_TOKEN: ${{ secrets.COPIAS_TOKEN }}
+        run: python3 vigilar.py anterior.json estado.json
+
+      - name: Guardar el estado
+        run: python3 publicar.py guardar estado.json

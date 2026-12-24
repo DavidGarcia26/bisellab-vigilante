@@ -1,0 +1,20 @@
+[
+  {
+    "clave": "obra-controlada",
+    "nombre": "Obra Controlada",
+    "web": "https://obra.bisellab.es",
+    "copiar": true
+  },
+  {
+    "clave": "reforma360",
+    "nombre": "Reforma360",
+    "web": "https://reforma360.bisellab.es",
+    "copiar": true
+  },
+  {
+    "clave": "web-bisellab",
+    "nombre": "Web BiselLab",
+    "web": "https://bisellab.es",
+    "copiar": false
+  }
+]
