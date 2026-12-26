@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "hecho": "2026-12-26T19:31:02+00:00",
+ "cada_min": 10,
+ "urgencias": [],
+ "herramientas": [
+  {
+   "clave": "obra-controlada",
+   "nombre": "Obra Controlada",
+   "web": "https://obra.bisellab.es",
+   "incidencias": [],
+   "sin_vigilar": []
+  },
+  {
+   "clave": "reforma360",
+   "nombre": "Reforma360",
+   "web": "https://reforma360.bisellab.es",
+   "incidencias": [],
+   "sin_vigilar": []
+  },
+  {
+   "clave": "web-bisellab",
+   "nombre": "Web BiselLab",
+   "web": "https://bisellab.es",
+   "incidencias": [],
+   "sin_vigilar": [
+    "base de datos",
+    "copias"
+   ]
+  }
+ ]
+}
