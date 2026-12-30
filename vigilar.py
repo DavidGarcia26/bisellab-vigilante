@@ -44,6 +44,8 @@ TIPOS = {
     "web_sin_datos": (24, "No se puede comprobar la web"),
     "base_sin_datos": (24, "No se puede comprobar la base de datos"),
 }
+# de una herramienta sin acabar solo corre prisa que se quede sin copias
+URGE_EN_DESARROLLO = ("copia", "copia_sin_datos")
 
 
 class SinConexion(Exception):
@@ -196,7 +198,8 @@ def vigilar(lista: list[dict], anterior: dict, entorno: dict, *, web=mirar_web, 
         for tipo, (horas, texto) in TIPOS.items():
             if tipo in vistas:
                 desde = vistas[tipo] or antes.get((clave, tipo)) or inicio.isoformat()
-                urgente = fin - dt.datetime.fromisoformat(desde) >= dt.timedelta(hours=horas)
+                urgente = (fin - dt.datetime.fromisoformat(desde) >= dt.timedelta(hours=horas)
+                           and not (h.get("en_desarrollo") and tipo not in URGE_EN_DESARROLLO))
                 incidencias.append({"tipo": tipo, "texto": texto, "desde": desde, "urgente": urgente})
         sin_vigilar = [n for n, falta in (("base de datos", not bases.get(clave)), ("certificado", sin_certificado),
                                           ("copias", not (h.get("copiar") and repo and token))) if falta]
